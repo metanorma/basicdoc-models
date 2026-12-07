@@ -15,7 +15,7 @@ This repository is the **sole source** of Basicdoc LML. Consumers (relaton-model
 | `models/**/*.lml` | `class` / `enum` / `data_type` definitions only | `diagram`, `view`, `association`, `title` |
 | `views/*.lml` | one `diagram`/`view`, `include`s, `association`s, title/caption | class/enum/data_type bodies |
 
-Rakefile globs **only** `views/*.lml` for PNG output. `rake parity` fails if a `diagram` keyword appears under `models/` or a class body appears under `views/`. Cross-repo reuse = relative `include` of the real file — never a stub copy under the consumer's `models/` (the `models/bibdata/relaton/` boundary stubs are the one sanctioned exception, see below).
+Rakefile globs **only** `views/*.lml` for SVG output. `rake parity` fails if a `diagram` keyword appears under `models/` or a class body appears under `views/`. Cross-repo reuse = relative `include` of the real file — never a stub copy under the consumer's `models/` (the `models/bibdata/relaton/` boundary stubs are the one sanctioned exception, see below).
 
 ## Repository layout
 
@@ -36,8 +36,8 @@ The `models/` tree is isomorphic to the spec's ontology (CC/ISO 36010, "Lightwei
 | `models/inline/{text,id,reference,empty}/` | inline | inline element families |
 | `models/change/` | changes | the collaborative patch model (`Change`, `ChangeSet`, Node/Content/Attribute changes) |
 | `models/datatypes/` | cross-cutting | shared primitives (`String`, `Uri`, `Iso*Code`, `Iso8601DateTime`, …) |
-| `views/` | — | one diagram per view; **view and PNG names are load-bearing** (cc-36010 embeds the PNGs) — do not rename without consumer coordination |
-| `images/` | — | rendered PNGs from views — committed |
+| `views/` | — | one diagram per view; **view and SVG names are load-bearing** (cc-36010 embeds the SVGs) — do not rename without consumer coordination |
+| `images/` | — | rendered SVGs from views (lutaml-diagram ELK) — committed |
 | `grammars/basicdoc.rnc`, `grammars/basicdoc-compile.rnc` | — | hand-maintained RNC; `basicdoc-compile.rnc` composes biblio+basicdoc via the submodule |
 | `grammars/mathml/` | — | vendored MathML 4 (leave as-is) |
 | `vendor/relaton-models` | — | submodule of [relaton/relaton-models](https://github.com/relaton/relaton-models) (reference LML + base biblio grammars) |
@@ -70,24 +70,24 @@ Basicdoc provides **constructs**; markup languages **specialize them as types**.
 
 ## Build commands
 
-Requires Ruby, Bundler, and Graphviz (`dot` on PATH).
+Requires Ruby and Bundler.
 
 ```sh
 git submodule update --init --recursive
 bundle install
-bundle exec rake render                              # regenerate images/*.png from views/*.lml (default)
-bundle exec rake verify                              # pure-Ruby PNG magic-byte check
+bundle exec rake render                              # regenerate images/*.svg from views/*.lml (default)
+bundle exec rake verify                              # pure-Ruby SVG structural check
 bundle exec rake lint                                # semantic lint: names, type resolution, view closure, visibility
 bundle exec rake parity                              # LML/RNC presence + view/model separation + include graph
 bundle exec rake check                               # render + verify + lint + parity
 bundle exec rake fixtures                             # XML/YAML reference instances
 bundle exec rake profiles                             # profile artifacts (narrowing-only)
-bundle exec rake clean                               # remove regenerable PNGs only
-bundle exec rake images/<Name>.png                   # render a single diagram
+bundle exec rake clean                               # remove regenerable SVGs only
+bundle exec rake images/<Name>.svg                   # render a single diagram
 bundle exec rake site                                # build the model atlas into _site/ (gitignored)
 ```
 
-Rendering uses `lutaml-lml` ≥ 0.1.5 from RubyGems (graphviz-backed). CI (`.github/workflows/rake.yml`, ubuntu-latest) runs render/verify/lint/parity/fixtures/profiles with `submodules: recursive`; `pages.yml` adds `rake site` and deploys the atlas.
+Rendering uses the `lutaml-lml` CLI from lutaml-diagram with the in-process ELK layout (`--layout elk -t svg`, no graphviz). CI (`.github/workflows/rake.yml`, ubuntu-latest) runs render/verify/lint/parity/fixtures/profiles with `submodules: recursive`; `pages.yml` adds `rake site` and deploys the atlas.
 
 There is no separate unit-test suite; `rake check` + `rake fixtures` + `rake profiles` are the gates.
 
@@ -123,13 +123,13 @@ CI runs `rake fixtures` after the model gates. When adding a construct, extend t
 |----------|------------------------|
 | `relaton/relaton-models` | Submodule at `basicdoc/`; views include e.g. `../../basicdoc/models/inline/id/Image.lml` |
 | `metanorma/standoc-models` | Grammar hub; includes `basicdoc.rnc` in flavour compile grammars, ships `basicdoc.rng` into metanorma gems |
-| `CalConnect/cc-lightweight-doc` | CC/ISO 36010 spec; submodules this repo at `sources/basicdoc-models` to embed `images/*.png` |
+| `CalConnect/cc-lightweight-doc` | CC/ISO 36010 spec; submodules this repo at `sources/basicdoc-models` to embed `images/*.png` — as of 2026-12-07 diagrams are `images/*.svg`; cc-lightweight-doc (third party, not a Metanorma-org repo) still embeds `images/BasicDocument.png` and must switch its include — the owner is communicating this directly |
 
 After changing LML paths here, advance the submodule pin on consumers in the same coordination window. Document-structure models beyond Basicdoc remain in standoc-models — do not import those here.
 
 ## Safety (this repo)
 
-- Do not delete MathML vendor trees, RNC grammars, committed PNGs, or the relaton-models submodule because they look unused.
-- Do not rename `views/*.lml` or `images/*.png` casually — the cc-36010 spec embeds PNGs by name.
+- Do not delete MathML vendor trees, RNC grammars, committed SVGs, or the relaton-models submodule because they look unused.
+- Do not rename `views/*.lml` or `images/*.svg` casually — the cc-36010 spec embeds the diagram images by name.
 - Do not force-push main or push tags from agent work. All changes via branch + PR.
 - Stage by explicit path only (`git add path/to/file`) — never `git add -A` / `git add .`.

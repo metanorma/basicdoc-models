@@ -1,15 +1,13 @@
-PNG_MAGIC = "\x89PNG\r\n\x1a\n".b
-
 VIEWS  = Rake::FileList["views/*.lml"]
-IMAGES = VIEWS.pathmap("images/%n.png")
+IMAGES = VIEWS.pathmap("images/%n.svg")
 
 desc "Render diagrams from views (default)"
 task render: IMAGES
 
 rule(
-  %r{^images/.+\.png$} => [
+  %r{^images/.+\.svg$} => [
     proc do |tn|
-      view = tn.sub(/^images\//, "views/").sub(/\.png$/, ".lml")
+      view = tn.sub(/^images\//, "views/").sub(/\.svg$/, ".lml")
       includes = File.read(view).scan(/^\s*include\s+(\S+)/).flatten
         .map { |inc| File.expand_path(inc, File.dirname(view)) }
         .select { |p| File.exist?(p) }
@@ -18,7 +16,7 @@ rule(
   ]
 ) do |t|
   mkdir_p "images"
-  sh "lutaml-lml", "generate", t.source, "-o", t.name, "-t", "png"
+  sh "lutaml-lml", "generate", t.source, "--layout", "elk", "-o", t.name, "-t", "svg"
 end
 
 desc "Remove rendered diagrams (only those regenerable from views)"
@@ -26,12 +24,24 @@ task :clean do
   rm_f IMAGES.existing
 end
 
-desc "Assert PNG magic bytes on every committed diagram"
+desc "Assert SVG structure on every committed diagram"
 task :verify do
-  pngs = Rake::FileList["images/*.png"].existing.sort
-  bad = pngs.reject { |p| File.binread(p, 8) == PNG_MAGIC }
-  abort "verify: #{bad.size} of #{pngs.size} PNG(s) invalid:\n  #{bad.join("\n  ")}" unless bad.empty?
-  puts "verify: #{pngs.size} PNG file(s) OK"
+  require "rexml/document"
+
+  svgs = Rake::FileList["images/*.svg"].existing.sort
+  bad = svgs.reject do |p|
+    begin
+      root = REXML::Document.new(File.read(p)).root
+      root&.name == "svg" &&
+        root.attributes["width"].to_f.positive? &&
+        root.attributes["height"].to_f.positive? &&
+        !root.get_elements("//rect").empty?
+    rescue StandardError
+      false
+    end
+  end
+  abort "verify: #{bad.size} of #{svgs.size} SVG(s) invalid:\n  #{bad.join("\n  ")}" unless bad.empty?
+  puts "verify: #{svgs.size} SVG file(s) OK"
 end
 
 desc "Assert LML/RNC parity and hard views/models separation"
@@ -105,7 +115,7 @@ task :profiles do
   sh "ruby", "-I", "tools", "-rbundler/setup", "tools/validate_profile.rb"
 end
 
-desc "Render, verify PNGs, lint, and check LML/RNC parity"
+desc "Render, verify SVGs, lint, and check LML/RNC parity"
 task check: %i[render verify lint parity]
 
 desc "Build static model atlas into _site/ from views/*.lml metadata + images/"

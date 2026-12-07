@@ -50,14 +50,14 @@ hub (standoc-models), not by this repository.
 
 == Building
 
-Requires Ruby, Bundler, and Graphviz (`dot` on `PATH`).
+Requires Ruby and Bundler.
 
 [source,sh]
 ----
 git submodule update --init --recursive
 bundle install
-bundle exec rake render   # regenerate images/*.png from views/*.lml
-bundle exec rake verify   # assert PNG magic bytes on every committed diagram
+bundle exec rake render   # regenerate images/*.svg from views/*.lml
+bundle exec rake verify   # assert SVG structure on every committed diagram
 bundle exec rake lint     # semantic lint (names, types, view closure, visibility)
 bundle exec rake parity   # assert LML/RNC presence and view include graph
 bundle exec rake check    # render + verify + lint + parity
@@ -102,64 +102,64 @@ The site is a *view* over the LML — content is derived, never hand-authored.
 
 === BasicDocument
 
-image::images/BasicDocument.png[]
+image::images/BasicDocument.svg[]
 
 === BibData
 
-image::images/BibData.png[]
+image::images/BibData.svg[]
 
 === ContribMetadata
 
-image::images/ContribMetadata.png[]
+image::images/ContribMetadata.svg[]
 
 === Sections
 
-image::images/Sections.png[]
+image::images/Sections.svg[]
 
 === Blocks
 
-image::images/Blocks.png[]
+image::images/Blocks.svg[]
 
 === Paragraphs
 
-image::images/Paragraphs.png[]
+image::images/Paragraphs.svg[]
 
 === Multi-Paragraphs
 
-image::images/MultiParagraphs.png[]
+image::images/MultiParagraphs.svg[]
 
 === Lists
 
-image::images/Lists.png[]
+image::images/Lists.svg[]
 
 === Table
 
-image::images/Tables.png[]
+image::images/Tables.svg[]
 
 === Ancillary Blocks
 
-image::images/AncillaryBlocks.png[]
+image::images/AncillaryBlocks.svg[]
 
 === IdElements
 
-image::images/IdElements.png[]
+image::images/IdElements.svg[]
 
 === TextElements
 
-image::images/TextElements.png[]
+image::images/TextElements.svg[]
 
 === EmptyElements
 
-image::images/EmptyElements.png[]
+image::images/EmptyElements.svg[]
 
 === ReferenceElements
 
-image::images/ReferenceElements.png[]
+image::images/ReferenceElements.svg[]
 
 === Changes
 
-image::images/Changes.png[]
+image::images/Changes.svg[]
 
 === Data Types
 
-image::images/DataTypes.png[]
+image::images/DataTypes.svg[]
