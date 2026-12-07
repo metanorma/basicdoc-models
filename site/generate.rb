@@ -82,7 +82,7 @@ module BasicdocSite
       tier = tiers.tally.max_by { |_, c| c }&.first || "document"
       Plate.new(
         slug: kebab(name), title: title, view_file: File.basename(path),
-        image: "#{name}.png", includes: includes, associations: associations,
+        image: "#{name}.svg", includes: includes, associations: associations,
         domains: domains,
         github_view_url: "#{REPO}/blob/main/views/#{File.basename(path)}",
         tier: tier
@@ -155,8 +155,8 @@ module BasicdocSite
     %w[models domains assets/css assets/js images].each { |d| FileUtils.mkdir_p(OUT.join(d)) }
     FileUtils.cp(SITE.join("assets/css/site.css"), OUT.join("assets/css/site.css"))
     FileUtils.cp(SITE.join("assets/js/site.js"), OUT.join("assets/js/site.js"))
-    Dir[ROOT.join("images/*.png")].each do |png|
-      FileUtils.cp(png, OUT.join("images", File.basename(png)))
+    Dir[ROOT.join("images/*.svg")].each do |svg|
+      FileUtils.cp(svg, OUT.join("images", File.basename(svg)))
     end
   end
 

@@ -19,8 +19,6 @@ jobs:
         with:
           submodules: recursive
 
-      - run: command -v dot >/dev/null || { sudo apt-get update && sudo apt-get install -y graphviz; }
-
       # workaround for https://github.com/actions/runner-images/issues/37
       - run: |
           sudo apt-get update
