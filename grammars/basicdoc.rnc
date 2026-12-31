@@ -348,7 +348,7 @@ QuoteNoIdBody =
     ## Author of the quotation; convenience duplicate of quote-source
     quote-author?,
     ## Content of quote; relaxed block content
-    BasicBlock+,
+    BasicBlockNoId+,
     ## Notes whose scope is the current block
     note-no-id*
 
@@ -588,7 +588,7 @@ TdNoIdBody =
       ## Table cell is a block; footnotes admitted inline (metanorma-model-iso#154)
       ( TextElement | fn )* |
       ## Table cell contains blocks (metanorma-model-iso#157; AsciiDoc a| cells, Pandoc)
-      BasicBlock+
+      BasicBlockNoId+
     )
 
 ## Textual content constituting a basic building block of a table, treated as a header: header cell
@@ -664,7 +664,7 @@ ExampleNoIdBody =
 ## ExampleBodyContent (metanorma-model-iso#160)
 ## Relaxed block content: optional ID attributes recursively (for use in Relaton, metadata)
 ExampleNoIdBodyContent =
-    BasicBlock
+    BasicBlockNoId
 
 ## A sidebar block outside of the main flow of text, conveying particular warnings or supplementary text to the reader
 admonition =
@@ -709,7 +709,7 @@ AdmonitionNoIdBody =
     ## Caption of admonition
     tname?,
     ## Admonition content; relaxed block content
-    BasicBlock*,
+    BasicBlockNoId*,
     ## Notes whose scope is the current block
     note-no-id*
 
@@ -1235,7 +1235,7 @@ LiBody =
 LiNoIdBody =
     ## Attribute register entries (leading convention)
     reg-attribute*,
-    BasicBlock*
+    BasicBlockNoId*
 
 ## Ordered list, with numbering applied to the list items
 ol =
@@ -1331,6 +1331,6 @@ dd =
 ## Definition in a definition list: optional ID attributes recursively (for use in Relaton, metadata)
 ## Definition in a definition list; relaxed block content: optional ID attributes recursively (for use in Relaton, metadata)
 dd-no-id =
-  element dd { BasicBlock* }
+  element dd { BasicBlockNoId* }
 
 }
