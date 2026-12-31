@@ -1235,7 +1235,7 @@ LiBody =
 LiNoIdBody =
     ## Attribute register entries (leading convention)
     reg-attribute*,
-    BasicBlock*
+    BasicBlockNoId*
 
 ## Ordered list, with numbering applied to the list items
 ol =
