@@ -1,0 +1,40 @@
+<!--
+  Reference instance of the no-id grammar variants: blocks in bibliographic
+  metadata, where `id` is optional on each nested block. XML only: the no-id
+  variants are serialization profiles of the RNC, not LML classes.
+-->
+<document>
+  <bibdata><title>No-id fixtures</title><docidentifier>basicdoc-fixtures-2</docidentifier></bibdata>
+  <sections>
+    <section id="s1"><p id="p1">Body blocks keep a mandatory anchor.</p></section>
+  </sections>
+  <references id="refs">
+    <bibitem id="b1">
+      <title>Bibliographic item with block content</title>
+      <docidentifier>X 1</docidentifier>
+      <note>
+        <ul><li><p>A list in a bibliographic note.</p></li></ul>
+      </note>
+      <abstract>
+        <ul>
+          <li>
+            <p>A list item with a nested list.</p>
+            <ol type="arabic"><li><p>A nested list item.</p></li></ol>
+          </li>
+        </ul>
+        <ul id="list1"><li id="li1"><p id="li1p1">An anchor stays permitted.</p></li></ul>
+        <dl>
+          <dt>term</dt>
+          <dd><p>A definition.</p></dd>
+        </dl>
+        <table>
+          <thead><tr><th><p>A header cell.</p></th></tr></thead>
+          <tbody><tr><td><p>A data cell.</p><ul><li><p>A list in a cell.</p></li></ul></td></tr></tbody>
+        </table>
+        <quote><p>A quotation.</p></quote>
+        <admonition type="note"><p>An admonition.</p></admonition>
+        <example><p>An example.</p></example>
+      </abstract>
+    </bibitem>
+  </references>
+</document>

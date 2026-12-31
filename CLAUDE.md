@@ -115,6 +115,8 @@ There is no separate unit-test suite; `rake check` + `rake fixtures` + `rake pro
 - **XML** (`tools/validate_xml.py`, rnc2rng + lxml): validated against `grammars/basicdoc-compile.rnc` (Relaton biblio included). Conventions: no namespace; register entries are leading `<attribute key=…>` elements (single text value or repeated `<value>` children); captions serialize as `<name>`.
 - **YAML** (`tools/validate_yaml.rb`): validated against the LML model with inheritance resolved from the views. Convention: `class` = construct name, attribute names as keys (inherited count), `attributes` = register entries, `id` = well-known anchor key, `{text: …}` = text leaf.
 
+`examples/bibitem-no-id.xml` exercises the `-no-id` grammar variants through bibliographic metadata (`abstract`, `note`). It has no YAML twin, because the variants exist only in the RNC. A `-no-id` rule that holds blocks must use `BasicBlockNoId`, not `BasicBlock`.
+
 CI runs `rake fixtures` after the model gates. When adding a construct, extend the fixtures — a construct without a serializable instance is unfinished.
 
 ## Consumers / coordination
