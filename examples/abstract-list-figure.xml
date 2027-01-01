@@ -1,0 +1,24 @@
+<document>
+  <bibdata>
+    <title>Survey map</title>
+    <docidentifier>basicdoc-abstract-list-figure</docidentifier>
+    <abstract>
+      <ul id="maps">
+        <li id="terrain">
+          <figure id="map">
+            <image id="map-image" src="terrain.png" mimetype="image/png"/>
+            <source>https://example.org/terrain.png</source>
+          </figure>
+        </li>
+      </ul>
+      <!-- Metadata figures also accept the original source-first order. -->
+      <figure>
+        <source>https://example.org/overview.png</source>
+        <image src="overview.png" mimetype="image/png"/>
+      </figure>
+    </abstract>
+  </bibdata>
+  <sections>
+    <section><p id="scope">Survey area</p></section>
+  </sections>
+</document>

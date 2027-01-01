@@ -1,0 +1,20 @@
+<document>
+  <bibdata>
+    <title>Lists in a bibliographic abstract</title>
+    <docidentifier>basicdoc-abstract-lists</docidentifier>
+    <abstract>
+      <ul>
+        <li>
+          <p>Survey the area in two steps.</p>
+          <ol type="arabic">
+            <li><p>Map the terrain.</p></li>
+            <li><p id="buildings">Locate the buildings.</p></li>
+          </ol>
+        </li>
+      </ul>
+    </abstract>
+  </bibdata>
+  <sections>
+    <section><p id="scope">Survey methods</p></section>
+  </sections>
+</document>
