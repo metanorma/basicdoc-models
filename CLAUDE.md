@@ -87,7 +87,7 @@ bundle exec rake images/<Name>.svg                   # render a single diagram
 bundle exec rake site                                # build the model atlas into _site/ (gitignored)
 ```
 
-Rendering uses the `lutaml-lml` CLI from lutaml-diagram with the in-process ELK layout (`--layout elk -t svg`, no graphviz). CI (`.github/workflows/rake.yml`, ubuntu-latest) runs render/verify/lint/parity/fixtures/profiles with `submodules: recursive`; `pages.yml` adds `rake site` and deploys the atlas.
+Rendering uses the `lutaml-diagram` CLI from lutaml-diagram with the in-process ELK layout (`--layout elk -t svg`, no graphviz). CI (`.github/workflows/rake.yml`, ubuntu-latest) runs render/verify/lint/parity/fixtures/profiles with `submodules: recursive`; `pages.yml` adds `rake site` and deploys the atlas.
 
 There is no separate unit-test suite; `rake check` + `rake fixtures` + `rake profiles` are the gates.
 

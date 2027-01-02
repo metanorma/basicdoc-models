@@ -16,7 +16,7 @@ rule(
   ]
 ) do |t|
   mkdir_p "images"
-  sh "lutaml-lml", "generate", t.source, "--layout", "elk", "-o", t.name, "-t", "svg"
+  sh "lutaml-diagram", "generate", t.source, "--layout", "elk", "-o", t.name, "-t", "svg"
 end
 
 desc "Remove rendered diagrams (only those regenerable from views)"
