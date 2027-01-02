@@ -767,8 +767,10 @@ FigureBody =
 FigureNoIdBody =
     ## Attribute register entries (leading convention)
     reg-attribute*,
-     ## A URI or other reference intended to link to an externally hosted image (or equivalent)
-     source?,
+    ## Match FigureBody's trailing source while retaining the original metadata order.
+    ((FigureNoIdContent, source?) | (source, FigureNoIdContent))
+
+FigureNoIdContent =
      ## The caption of the block
      tname?, 
      ## Content of the figure
